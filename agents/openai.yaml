@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grok terminal delegate"
+  short_description: "Codex plans; Grok implements; Codex reviews and releases."
+  default_prompt: "Use $delegate-to-grok after the plan is confirmed: have Grok implement, then return to Codex for review."

@@ -1,0 +1,13 @@
+# Local / OS
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Editor
+.vscode/
+.idea/
+
+# Build artifacts (keep published prebuilt exe under scripts/)
+target/
+*.pdb
