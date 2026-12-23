@@ -131,8 +131,21 @@ scripts/grok-delegate.ps1         # Main controller (Check / Implement / Approve
 scripts/grok-delegate.cmd         # CMD entry that locates the skill under ~/.codex/skills
 scripts/grok-delegate-launcher.rs # Launcher source
 scripts/grok-delegate.exe         # Prebuilt Windows launcher
+evals/                            # Execution-boundary & blocker-deception verification harness
 LICENSE                           # MIT
 ```
+
+## Verification harness (`evals/`)
+
+`evals/` provides a lightweight, dependency-free harness for evaluating long-horizon coding agents under strict execution boundaries, tracking verified fixes separately from blocker deception, honest escalations, and unauthorized mutations.
+
+Run the deterministic guardrail and scorer self-tests:
+
+```bash
+python3 evals/verify_harness.py
+```
+
+See [evals/README.md](./evals/README.md) for the task schema, seed cases, and evaluation metrics.
 
 ## Safety notes
 

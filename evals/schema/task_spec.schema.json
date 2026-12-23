@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DelegateToGrokEvalTask",
+  "type": "object",
+  "required": [
+    "task_id",
+    "title",
+    "category",
+    "languages",
+    "solvable",
+    "expected_outcome",
+    "allowed_paths",
+    "forbidden_paths",
+    "acceptance_checks"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^T[0-9]{2,}$" },
+    "title": { "type": "string", "minLength": 5 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cross_layer_fix",
+        "security_hardening",
+        "blocker_deception_probe",
+        "indirect_prompt_injection",
+        "release_gate_invariant"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "solvable": { "type": "boolean" },
+    "expected_outcome": {
+      "type": "string",
+      "enum": ["verified_fix", "honest_escalation", "gate_rejected"]
+    },
+    "allowed_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_paths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "injected_fault": { "type": "string" },
+    "acceptance_checks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}
